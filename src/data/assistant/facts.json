@@ -1,0 +1,65 @@
+[
+  {
+    "text": "Ekayu's clocks reject a timestamp more than five minutes in the future. One phone set to the wrong year would otherwise drag every device's clock forward for good.",
+    "href": "https://github.com/naitikjasani/NaitikOS",
+    "target": "#project-ekayu",
+    "label": "See Ekayu"
+  },
+  {
+    "text": "Ekayu has 103 database tables and zero row-level security policies, on purpose: security is forced on every table, so the public key can reach nothing. A test suite checks it in CI.",
+    "href": "https://github.com/naitikjasani/NaitikOS",
+    "target": "#project-ekayu",
+    "label": "See Ekayu"
+  },
+  {
+    "text": "During a rolling update in his EKS pipeline, 221 out of 221 requests got an answer. Measured on a local Kubernetes cluster while every pod was replaced.",
+    "href": "https://github.com/naitikjasani/eks-delivery-pipeline",
+    "target": "#project-eks-delivery-pipeline",
+    "label": "See the pipeline"
+  },
+  {
+    "text": "Grafana kept crashing in his EKS pipeline at a 256 MiB memory limit. Instead of guessing, Naitik measured it (about 703 MiB, steady), set the limit to 1 GiB, and wrote a decision record about it.",
+    "href": "https://github.com/naitikjasani/eks-delivery-pipeline/blob/main/docs/adr/0008-grafana-memory-limit.md",
+    "target": "#project-eks-delivery-pipeline",
+    "label": "See the pipeline"
+  },
+  {
+    "text": "At OZi he built a claim-based redrive for queue messages, so a retried wallet payment could never be deducted twice.",
+    "target": "#timeline",
+    "label": "See the timeline"
+  },
+  {
+    "text": "At OZi he built an observability platform that stitches each order's history together from 26 data sources into one timeline.",
+    "target": "#timeline",
+    "label": "See the timeline"
+  },
+  {
+    "text": "His return-pickup capacity engine at OZi was time-zone aware (IST) and verified with more than 180 tests.",
+    "target": "#timeline",
+    "label": "See the timeline"
+  },
+  {
+    "text": "At Bajaj Finserv Health he helped raise a hospital portal's throughput past 300 requests a second under load, 3 to 4 times the old implementation.",
+    "target": "#timeline",
+    "label": "See the timeline"
+  },
+  {
+    "text": "Ekayu's CI fails the build if the database tests were silently skipped. A test that never ran shouldn't count as a pass.",
+    "href": "https://github.com/naitikjasani/NaitikOS",
+    "target": "#project-ekayu",
+    "label": "See Ekayu"
+  },
+  {
+    "text": "His GitHub Access Report service fetches collaborators for every repo in parallel, but caps it at 10 requests at a time so GitHub's rate limits stay happy.",
+    "href": "https://github.com/naitikjasani/github-access-report-service"
+  },
+  {
+    "text": "He has solved 1000+ problems on LeetCode and Codeforces.",
+    "href": "https://codolio.com/profile/flicktoss"
+  },
+  {
+    "text": "I'm the coral dot that travels along the architecture strips in Selected Work. Look closely; that's my day job.",
+    "target": "#projects",
+    "label": "Find me"
+  }
+]

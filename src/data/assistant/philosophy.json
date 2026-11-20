@@ -1,0 +1,30 @@
+{
+  "summary": "Naitik's work keeps coming back to one question: what happens when something fails? Retries, bad networks, broken releases and silent errors are where he spends his attention.",
+  "habits": [
+    {
+      "title": "Retries must be safe",
+      "detail": "Networks fail halfway, so a retry should never charge, log or send twice.",
+      "evidence": "A claim-based redrive for wallet settlement at OZi; idempotency keys on every Ekayu write."
+    },
+    {
+      "title": "Measure, then optimise",
+      "detail": "Intuition picks where to look; numbers decide what to change.",
+      "evidence": "Throughput and latency measured under concurrent load at Bajaj Finserv Health; Grafana's memory limit in the EKS pipeline set from a measurement."
+    },
+    {
+      "title": "Make failure visible",
+      "detail": "If you can't see an incident, you can't shorten it.",
+      "evidence": "ELK dashboards at Bajaj Finserv Health; SLOs, error budgets and Slack alerts at OZi; Prometheus alerts in the EKS pipeline."
+    },
+    {
+      "title": "Test the edges",
+      "detail": "The happy path works on day one. The edges are where the bugs live.",
+      "evidence": "180+ tests on a time-zone-aware capacity engine at OZi; 150 test files in Ekayu, with CI that fails if they were skipped."
+    },
+    {
+      "title": "Write the decision down",
+      "detail": "A trade-off nobody wrote down gets re-argued forever.",
+      "evidence": "Eight decision records in the EKS pipeline; architecture decision records and a blueprint in Ekayu."
+    }
+  ]
+}

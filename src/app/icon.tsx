@@ -14,7 +14,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#08090b",
+          background: "#10253E",
           borderRadius: 96,
           position: "relative",
         }}
@@ -27,7 +27,7 @@ export default function Icon() {
             width: 44,
             height: 44,
             borderRadius: 999,
-            background: "#5e95ff",
+            background: "#FF6B61",
           }}
         />
         <div
@@ -35,7 +35,7 @@ export default function Icon() {
             fontSize: 260,
             fontWeight: 700,
             letterSpacing: -12,
-            color: "#ededef",
+            color: "#F5EEDD",
             fontFamily: "sans-serif",
           }}
         >

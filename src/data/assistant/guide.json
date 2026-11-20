@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "top": {
+      "label": "Intro",
+      "bubble": "Not sure where to start? I can give you the quick tour.",
+      "chips": ["Give me the quick tour", "Show me his best project", "What does he specialise in?", "Tell me about his experience"]
+    },
+    "stack": {
+      "label": "Stack",
+      "bubble": "I can tell you why these are in his stack, not just list them.",
+      "chips": ["Explain his backend stack", "What's his database experience?", "Show his DevOps skills", "Has he worked with Kafka?"]
+    },
+    "projects": {
+      "label": "Selected work",
+      "bubble": "Want the engineering behind these projects?",
+      "chips": ["Explain Ekayu's architecture", "What problem does the EKS pipeline solve?", "Which project should I explore first?", "Open the GitHub repos"]
+    },
+    "timeline": {
+      "label": "Timeline",
+      "bubble": "Curious what he actually did in his internships?",
+      "chips": ["What did he do at OZi?", "What did he do at Bajaj Finserv Health?", "Has he worked with microservices?", "How does he use Redis?"]
+    },
+    "principles": {
+      "label": "Principles",
+      "bubble": "These are principles he follows. Want to see where he applied them?",
+      "chips": ["What's his approach to system design?", "How does he handle failures?", "Surprise me"]
+    },
+    "contact": {
+      "label": "Contact",
+      "bubble": "Think Naitik could fit your team? Let's make connecting easy.",
+      "chips": ["Can I see his résumé?", "How can I contact him?", "Is he open to new roles?", "Open his LinkedIn"]
+    }
+  },
+  "modes": {
+    "tour": { "label": "Tour", "intro": "Five stops, about a minute. I'll point, you scroll." },
+    "recruiter": {
+      "label": "Recruiter",
+      "intro": "Recruiter mode on: background, strengths, availability and how to reach him, without the jargon.",
+      "chips": ["Give me the 30-second summary", "Is he open to new roles?", "What roles is he looking for?", "Can I see his résumé?"]
+    },
+    "engineer": {
+      "label": "Engineer",
+      "intro": "Engineer mode on: architecture, trade-offs and the parts that break. Ask me anything technical.",
+      "chips": ["Explain Ekayu's write path", "How does the EKS rollback work?", "How did he prevent duplicate wallet deductions?", "What's his approach to system design?"]
+    },
+    "curious": {
+      "label": "Curious",
+      "intro": "Curious mode on: the interesting bits, the stories behind them, and a few surprises.",
+      "chips": ["Surprise me", "What's the most interesting thing he's built?", "Who are you, Pip?", "Tell me a joke"]
+    }
+  },
+  "tour": [
+    {
+      "target": "#top",
+      "label": "Back to the intro",
+      "text": "Stop 1, the intro. Naitik is a software engineer working across backend and DevOps, with production internships at OZi and Bajaj Finserv Health."
+    },
+    {
+      "target": "#stack",
+      "label": "Go to the stack",
+      "text": "Stop 2, the stack. Java and Spring Boot, Node.js and TypeScript, PostgreSQL, Redis, Kafka, AWS and Kubernetes. Paste a job description there and it highlights what he's actually used."
+    },
+    {
+      "target": "#projects",
+      "label": "Go to selected work",
+      "text": "Stop 3, selected work. Ekayu is an offline-first health record that never saves a retried write twice, and the EKS pipeline rolls bad releases back on its own. Open either case study for the architecture."
+    },
+    {
+      "target": "#timeline",
+      "label": "Go to the timeline",
+      "text": "Stop 4, the timeline. Bajaj Finserv Health in 2025 (Java, Spring Boot, EKS), graduation from LNMIIT in May 2026, then OZi until September 2026 (Node.js, SQS, observability)."
+    },
+    {
+      "target": "#contact",
+      "label": "Go to contact",
+      "text": "Last stop, contact. He's open to software engineering roles, backend or DevOps, and can join immediately. That's the tour. Ask me anything you'd like to go deeper on."
+    }
+  ]
+}

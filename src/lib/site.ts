@@ -5,15 +5,14 @@
 export const site = {
   name: "Naitik Jasani",
   role: "Software Engineer",
-  company: "OZi",
   tagline: "Building scalable backend systems.",
   description:
-    "Naitik Jasani is a software engineer at OZi who builds end to end — Node.js and Java services, React and Next.js front ends, and the AWS, Docker and CI/CD that ship them. Open to full-stack, backend, frontend and DevOps roles.",
+    "Naitik Jasani is a software engineer working across backend and DevOps — Java and Node.js services, and the AWS, Kubernetes and CI/CD that ship them. Previously SDE intern at OZi and Bajaj Finserv Health. Open to software engineering roles.",
   // Deployed domain — drives canonical URLs, sitemap, and OG/Twitter tags.
   url: "https://naitik-jasani.vercel.app",
   locale: "en_US",
   email: "naitik.jasani.work@gmail.com",
-  // Résumé-only (kept off the public site to avoid spam); shown on /resume.
+  // Shown on /resume and in the résumé PDF.
   phone: "+91 88520 02717",
   phoneHref: "tel:+918852002717",
   location: "India",

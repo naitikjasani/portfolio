@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "who",
+    "patterns": [
+      "who is naitik",
+      "who is he",
+      "about naitik",
+      "tell me about him",
+      "introduce",
+      "summary",
+      "30-second summary",
+      "30 second summary",
+      "tldr",
+      "overview"
+    ],
+    "answer": {
+      "default": "Naitik Jasani is a software engineer working across backend and DevOps. He graduated in Computer Science from LNMIIT in 2026 and has done two production internships: SDE intern at OZi (quick commerce, May to September 2026) and backend intern at Bajaj Finserv Health (healthcare, July to October 2025). Outside work he builds things like Ekayu, an offline-first health record, and an EKS delivery pipeline.",
+      "recruiter": "Quick version: software engineer, backend and DevOps. Two production internships, at OZi (Node.js, TypeScript, AWS SQS, Kafka) and Bajaj Finserv Health (Java, Spring Boot, Kubernetes on AWS EKS). B.Tech CSE from LNMIIT, 2026. Open to software engineering roles and can join immediately."
+    },
+    "topic": "profile",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#timeline",
+        "label": "See his timeline"
+      }
+    ],
+    "followUps": [
+      "What does he specialise in?",
+      "Show me his best project",
+      "Is he open to new roles?"
+    ]
+  },
+  {
+    "id": "specialty",
+    "patterns": [
+      "specialise",
+      "specialize",
+      "specialty",
+      "speciality",
+      "focus",
+      "what does he work on",
+      "main area",
+      "strongest area",
+      "strength",
+      "strengths",
+      "good at",
+      "what does he do"
+    ],
+    "answer": {
+      "default": "Mostly backend engineering, with a strong DevOps streak. He likes the parts of a system that have to stay correct when things go wrong: retries, queues, data integrity, deployments and monitoring. Basically, figuring out why something that worked five minutes ago suddenly doesn't, and making sure it can't happen again.",
+      "engineer": "Backend first, DevOps close behind. In production: Node.js/TypeScript services with AWS SQS FIFO and Kafka at OZi, and Java/Spring Boot microservices on Kubernetes (AWS EKS) at Bajaj Finserv Health. In his own projects: idempotent offline sync on PostgreSQL (Ekayu) and Terraform, Jenkins and Kubernetes delivery with automatic rollback."
+    },
+    "topic": "backend",
+    "followUps": [
+      "What makes his backend experience interesting?",
+      "Show his DevOps skills",
+      "Which project should I explore first?"
+    ]
+  },
+  {
+    "id": "backend-interesting",
+    "patterns": [
+      "backend experience",
+      "backend interesting",
+      "backend skills",
+      "backend stack",
+      "explain his backend",
+      "server side",
+      "backend work"
+    ],
+    "answer": {
+      "default": "A few things stand out. At OZi he built a claim-based redrive so a retried wallet payment could never be deducted twice, plus an observability platform that puts each order's history on one timeline across 26 data sources. At Bajaj Finserv Health he helped take a hospital portal past 300 requests a second, 3 to 4 times the old implementation. And in Ekayu he designed a write path where retries and a second device can never record anything twice.",
+      "engineer": "Three good ones. OZi: SQS FIFO workflows for inventory, logistics, wallet settlement and notifications, with a claim-based redrive so a redelivered message can't deduct a wallet twice. Bajaj Finserv Health: Spring Boot microservices for hospital-payer integrations, throughput raised to 300+ req/s under concurrent load, and Redis over PostgreSQL for hot reads. Ekayu: device outbox, an idempotency layer that returns the original response to a retry, an append-only event store and hybrid logical clocks."
+    },
+    "topic": "backend",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-ekayu",
+        "label": "See Ekayu"
+      }
+    ],
+    "followUps": [
+      "How did he prevent duplicate wallet deductions?",
+      "Explain Ekayu's write path",
+      "Has he worked with microservices?"
+    ]
+  },
+  {
+    "id": "wallet-redrive",
+    "patterns": [
+      "duplicate wallet",
+      "wallet deduction",
+      "redrive",
+      "charged twice",
+      "claim based",
+      "claim-based",
+      "money twice",
+      "double charge"
+    ],
+    "answer": {
+      "default": "At OZi, order events flowed through AWS SQS FIFO queues to inventory, logistics, wallet settlement and notifications. Queues deliver at least once, so a failed message gets retried, and a naive retry can deduct a wallet twice. Naitik built a claim-based redrive so a message is only processed once even when it arrives more than once. The internal code isn't public, so that's as deep as my notes go."
+    },
+    "topic": "ozi",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#timeline",
+        "label": "See OZi on the timeline"
+      }
+    ],
+    "followUps": [
+      "What else did he do at OZi?",
+      "How does Ekayu handle retries?",
+      "Has he worked with Kafka?"
+    ]
+  },
+  {
+    "id": "microservices",
+    "patterns": [
+      "microservices",
+      "microservice",
+      "distributed",
+      "service to service",
+      "services architecture"
+    ],
+    "answer": {
+      "default": "Yes. At Bajaj Finserv Health he built Spring Boot microservices for the Universal Provider Portal, which connects 50+ partner hospitals with insurers, running on Kubernetes (AWS EKS). At OZi the order service fanned work out over AWS SQS FIFO queues to inventory, logistics, wallet settlement and notifications. Most of what makes him interesting is the glue between services: retries, ordering and visibility."
+    },
+    "topic": "bajaj",
+    "followUps": [
+      "What did he do at Bajaj Finserv Health?",
+      "Has he worked with Kafka?",
+      "How does he use Redis?"
+    ]
+  },
+  {
+    "id": "webflux",
+    "patterns": [
+      "webflux",
+      "reactive",
+      "project reactor",
+      "webclient",
+      "non blocking",
+      "non-blocking"
+    ],
+    "answer": {
+      "default": "He lists Spring WebFlux as part of his Bajaj Finserv Health work, but that code is private, so I can't show it. The public example is his GitHub Access Report: a Spring Boot service that uses WebClient to page through GitHub's API and fetch collaborators for every repo in parallel, capped at 10 requests at a time."
+    },
+    "topic": "access-report",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/github-access-report-service",
+        "label": "GitHub Access Report"
+      }
+    ],
+    "followUps": [
+      "What did he do at Bajaj Finserv Health?",
+      "What's his strongest programming language?"
+    ]
+  },
+  {
+    "id": "redis",
+    "patterns": [
+      "redis",
+      "caching",
+      "cache",
+      "hot data"
+    ],
+    "answer": {
+      "default": "At Bajaj Finserv Health he paired PostgreSQL with a Redis caching layer for hot data, which cut critical API response times by 30 to 35%. Redis was also part of the stack for OZi's order service."
+    },
+    "topic": "bajaj",
+    "followUps": [
+      "What's his database experience?",
+      "What did he do at Bajaj Finserv Health?"
+    ]
+  },
+  {
+    "id": "kafka",
+    "patterns": [
+      "kafka",
+      "event streaming",
+      "message broker",
+      "pub sub",
+      "pubsub",
+      "event driven",
+      "event-driven",
+      "queues",
+      "messaging"
+    ],
+    "answer": {
+      "default": "Yes, he used Kafka in both internships, at OZi and at Bajaj Finserv Health. That work is internal, so I don't have public details to share; it's a great question to ask him directly. What I can show you is his queue work at OZi: AWS SQS FIFO workflows with a claim-based redrive that prevented duplicate wallet deductions."
+    },
+    "topic": "ozi",
+    "followUps": [
+      "How did he prevent duplicate wallet deductions?",
+      "Has he worked with microservices?"
+    ]
+  },
+  {
+    "id": "aws",
+    "patterns": [
+      "aws",
+      "amazon web services",
+      "cloud",
+      "eks",
+      "ecr",
+      "iam",
+      "s3",
+      "sqs"
+    ],
+    "answer": {
+      "default": "Yes, on a few fronts. At OZi he built AWS SQS FIFO workflows. At Bajaj Finserv Health the Spring Boot services ran on Kubernetes (AWS EKS), shipped through Jenkins, ECR and ArgoCD. And his EKS Delivery Pipeline project defines the VPC, EKS cluster, ECR registry and least-privilege IAM in Terraform. That pipeline was verified on a local Kubernetes cluster, and its AWS Terraform is validated in CI."
+    },
+    "topic": "eks-delivery-pipeline",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-eks-delivery-pipeline",
+        "label": "See the EKS pipeline"
+      }
+    ],
+    "followUps": [
+      "How does the EKS rollback work?",
+      "Show his DevOps skills"
+    ]
+  },
+  {
+    "id": "devops",
+    "patterns": [
+      "devops",
+      "kubernetes",
+      "k8s",
+      "docker",
+      "terraform",
+      "jenkins",
+      "argocd",
+      "ci/cd",
+      "cicd",
+      "ci cd",
+      "deployment",
+      "deployments",
+      "infrastructure",
+      "platform engineering",
+      "sre"
+    ],
+    "answer": {
+      "default": "Plenty. At Bajaj Finserv Health: Spring Boot services on Kubernetes (AWS EKS), Jenkins pipelines pushing images to ECR, ArgoCD rollouts and ELK monitoring. At OZi: an observability platform with SLOs, error budgets and Slack alerts. On his own: the EKS Delivery Pipeline, with Terraform, Jenkins, zero-downtime rollouts, a 120-second automatic rollback gate and Prometheus alerting.",
+      "engineer": "The EKS Delivery Pipeline is the best one to read. Terraform has 4 modules (network, EKS, ECR, CI access). Jenkins tests inside the Docker build and pushes immutable commit-SHA images to ECR. Rollouts use maxUnavailable 0, separate readiness and liveness probes, a 5-second preStop sleep and graceful SIGTERM handling. If pods aren't Ready within 120 seconds, it runs kubectl rollout undo. Measured on a local kind cluster: 221 of 221 requests served during a rollout."
+    },
+    "topic": "eks-delivery-pipeline",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-eks-delivery-pipeline",
+        "label": "See the EKS pipeline"
+      }
+    ],
+    "followUps": [
+      "How does the EKS rollback work?",
+      "What did he do at Bajaj Finserv Health?"
+    ]
+  },
+  {
+    "id": "eks-rollback",
+    "patterns": [
+      "rollback",
+      "roll back",
+      "zero downtime",
+      "zero-downtime",
+      "rolling update",
+      "eks pipeline",
+      "delivery pipeline",
+      "rollout"
+    ],
+    "answer": {
+      "default": "In his EKS Delivery Pipeline, no pod is removed until its replacement is Ready, so traffic keeps flowing during a deploy. If the new pods aren't healthy within 120 seconds, Jenkins runs kubectl rollout undo and fails the build, while the old pods keep serving. He measured it on a local cluster: 221 of 221 requests answered while every pod was replaced.",
+      "engineer": "Four settings do the work: maxUnavailable 0 with maxSurge 1; separate readiness and liveness probes, so draining pods aren't killed; a 5-second preStop sleep while routing catches up; and SIGTERM handling that marks the pod not ready, closes idle connections and finishes in-flight requests inside the 30-second grace period. On top of that, a rollout-status gate (120 s) triggers rollout undo. The decisions are written up as 8 ADRs."
+    },
+    "topic": "eks-delivery-pipeline",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-eks-delivery-pipeline",
+        "label": "See the EKS pipeline"
+      },
+      {
+        "type": "case-study",
+        "slug": "eks-delivery-pipeline",
+        "label": "Open the case study"
+      }
+    ],
+    "followUps": [
+      "Show his DevOps skills",
+      "Explain Ekayu's write path"
+    ]
+  },
+  {
+    "id": "ekayu-arch",
+    "patterns": [
+      "ekayu",
+      "write path",
+      "offline first",
+      "offline-first",
+      "idempotency",
+      "idempotent",
+      "outbox",
+      "logical clock",
+      "hybrid logical",
+      "hlc",
+      "health record",
+      "handle retries"
+    ],
+    "answer": {
+      "default": "Ekayu is an offline-first health record he built solo. Every write is saved on the device first, with an idempotency key, so a retry or a second device can never record anything twice. The server remembers the original answer for each key and replays it, instead of applying the write again. It's a 7-package TypeScript monorepo on PostgreSQL with 103 tables.",
+      "engineer": "The write path has five stops. (1) A device outbox in IndexedDB stores each write with an idempotency key and a hybrid logical clock stamp before any network call. (2) POST /api/events is the only way in: auth guard, Zod contract, payload validation. (3) An idempotency claim is fresh, replayed or in flight, and a replay gets the stored original response. (4) An append-only event store deduplicates on event id and commits in the same transaction as the domain row. (5) Handlers run once per event via a unique (event, handler) ledger; failures go to a dead-letter table with a partial unique index."
+    },
+    "topic": "ekayu",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-ekayu",
+        "label": "See Ekayu"
+      },
+      {
+        "type": "case-study",
+        "slug": "ekayu",
+        "label": "Open the case study"
+      }
+    ],
+    "followUps": [
+      "Why hybrid logical clocks?",
+      "How is Ekayu's database secured?",
+      "What was hardest about it?"
+    ]
+  },
+  {
+    "id": "ekayu-hlc",
+    "patterns": [
+      "why hybrid logical clocks",
+      "clock skew",
+      "clock drift",
+      "causal order",
+      "why hlc",
+      "lamport"
+    ],
+    "answer": {
+      "default": "Phone clocks lie: time zones, drift, manual changes. Wall time alone would order edits wrongly, and a pure logical clock loses any link to real time. A hybrid logical clock gives both. Naitik's encoding is fixed-width, so sorting the string gives causal order in Postgres and in JavaScript without parsing anything. And a timestamp more than 5 minutes in the future is rejected as a fault, so one badly set phone can't drag every device's clock forward."
+    },
+    "topic": "ekayu",
+    "actions": [
+      {
+        "type": "case-study",
+        "slug": "ekayu",
+        "label": "Open the case study"
+      }
+    ],
+    "followUps": [
+      "How is Ekayu's database secured?",
+      "What was hardest about it?"
+    ]
+  },
+  {
+    "id": "ekayu-rls",
+    "patterns": [
+      "secured",
+      "security",
+      "row level security",
+      "rls",
+      "supabase",
+      "closed by default"
+    ],
+    "answer": {
+      "default": "Closed by default. Row-level security is forced on every table in Ekayu with zero policies, so the public Supabase key reaches nothing, and all writes go through the server's API. A dedicated test suite checks this against a real database in CI. CI also fails the build if those tests were silently skipped."
+    },
+    "topic": "ekayu",
+    "followUps": [
+      "Explain Ekayu's write path",
+      "What was hardest about it?"
+    ]
+  },
+  {
+    "id": "ekayu-hard",
+    "patterns": [
+      "hardest",
+      "challenge",
+      "challenges",
+      "difficult",
+      "tricky",
+      "what went wrong"
+    ],
+    "answer": {
+      "default": "Three tricky ones in Ekayu. Two senders, a browser tab and a service worker, can retry the same queued write within milliseconds, so the idempotency layer has an in-flight state. Postgres only uses a partial unique index for ON CONFLICT if you repeat its WHERE clause, so without that, the dead-letter table would have crashed on the very first real failure. And tests that pass because they never ran: CI now checks for skipped database suites."
+    },
+    "topic": "ekayu",
+    "followUps": [
+      "Why hybrid logical clocks?",
+      "How does the EKS rollback work?"
+    ]
+  },
+  {
+    "id": "projects",
+    "patterns": [
+      "projects",
+      "project",
+      "what has he built",
+      "his work",
+      "portfolio projects",
+      "things he built",
+      "explain one of his projects",
+      "show me his work"
+    ],
+    "answer": {
+      "default": "He has a couple worth your time. Are you more into backend systems or infrastructure? Backend points to Ekayu, an offline-first app with idempotent sync. Infrastructure points to the EKS Delivery Pipeline, with zero-downtime deploys and automatic rollback."
+    },
+    "topic": "projects-choice",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#projects",
+        "label": "Go to selected work"
+      }
+    ],
+    "followUps": [
+      "Backend",
+      "Infrastructure",
+      "Something in Java"
+    ]
+  },
+  {
+    "id": "best-project",
+    "patterns": [
+      "best project",
+      "strongest project",
+      "most interesting",
+      "explore first",
+      "start with",
+      "recommend a project",
+      "favourite project",
+      "favorite project",
+      "most impressive",
+      "show me his strongest"
+    ],
+    "answer": {
+      "default": "My pick, after some detective work: Ekayu. It's built solo, 103 tables, and it solves a hard problem honestly: writes that survive no signal, retries and a second device without ever being recorded twice. The hybrid logical clock that rejects a phone set five minutes in the future is my favourite detail.",
+      "recruiter": "Start with Ekayu. It's the clearest evidence of how he thinks: a solo, 103-table system designed so data stays correct through retries and spotty internet. Then the EKS pipeline, if the role touches DevOps."
+    },
+    "topic": "ekayu",
+    "mood": "excited",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-ekayu",
+        "label": "Take me to Ekayu"
+      },
+      {
+        "type": "case-study",
+        "slug": "ekayu",
+        "label": "Open the case study"
+      }
+    ],
+    "followUps": [
+      "Explain Ekayu's write path",
+      "What's the runner-up?"
+    ]
+  },
+  {
+    "id": "runner-up",
+    "patterns": [
+      "runner up",
+      "runner-up",
+      "second best",
+      "another project",
+      "what else has he built",
+      "other projects"
+    ],
+    "answer": {
+      "default": "The runner-up is the EKS Delivery Pipeline: Terraform, Jenkins and Kubernetes, with zero-downtime rollouts, automatic rollback and Prometheus alerting. If you want Java specifically, look at GitHub Access Report, a small Spring Boot and WebClient service. And Live Polling is a real-time classroom app built with React, Socket.io and MongoDB as a take-home assignment."
+    },
+    "topic": "eks-delivery-pipeline",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#project-eks-delivery-pipeline",
+        "label": "See the EKS pipeline"
+      }
+    ],
+    "followUps": [
+      "How does the EKS rollback work?",
+      "Tell me about GitHub Access Report"
+    ]
+  },
+  {
+    "id": "language",
+    "patterns": [
+      "strongest language",
+      "programming language",
+      "languages",
+      "primary language",
+      "best language",
+      "which language"
+    ],
+    "answer": {
+      "default": "Two production languages: Java with Spring Boot (Bajaj Finserv Health) and TypeScript with Node.js (OZi, and his Ekayu project). His most recent production work is TypeScript; his public Java sample is the GitHub Access Report service. He also writes SQL constantly and some Python."
+    },
+    "topic": "skills",
+    "followUps": [
+      "Explain his backend stack",
+      "Has he used Spring WebFlux?"
+    ]
+  },
+  {
+    "id": "frontend",
+    "patterns": [
+      "frontend",
+      "front end",
+      "front-end",
+      "react",
+      "next.js",
+      "nextjs",
+      "tailwind",
+      "css"
+    ],
+    "answer": {
+      "default": "Yes. He works with React, Next.js and Tailwind: Ekayu has 115 pages in Next.js, and he built this portfolio (including me, with GSAP doing the motion). But his engineering heart leans toward the backend."
+    },
+    "topic": "skills",
+    "followUps": [
+      "Explain his backend stack",
+      "Who built you, Pip?"
+    ]
+  },
+  {
+    "id": "databases",
+    "patterns": [
+      "database",
+      "databases",
+      "postgres",
+      "postgresql",
+      "mysql",
+      "mongodb",
+      "mongo",
+      "sql",
+      "schema",
+      "data modelling",
+      "data modeling"
+    ],
+    "answer": {
+      "default": "PostgreSQL is his home base: 103 tables in Ekayu with forced row-level security, and PostgreSQL behind Redis at Bajaj Finserv Health. At OZi he designed the MySQL schema for return and exchange pickup capacity. MongoDB shows up in his Live Polling project, where votes are written atomically so a student can't vote twice."
+    },
+    "topic": "skills",
+    "followUps": [
+      "How does he use Redis?",
+      "How is Ekayu's database secured?"
+    ]
+  },
+  {
+    "id": "system-design",
+    "patterns": [
+      "system design",
+      "approach",
+      "how does he think",
+      "architecture approach",
+      "philosophy",
+      "principles",
+      "mindset",
+      "handle failures",
+      "engineering approach"
+    ],
+    "answer": {
+      "default": "His work keeps coming back to one question: what happens when this fails? A few habits follow from that. Retries must be safe. Measure, then optimise. Make failure visible. Test the edges. Write the decision down. Each one shows up in real work, like the wallet redrive at OZi, the throughput work at Bajaj and the decision records in the EKS pipeline."
+    },
+    "topic": "philosophy",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#principles",
+        "label": "See the principles"
+      }
+    ],
+    "followUps": [
+      "How did he prevent duplicate wallet deductions?",
+      "Explain Ekayu's write path"
+    ]
+  },
+  {
+    "id": "testing",
+    "patterns": [
+      "testing",
+      "tests",
+      "test coverage",
+      "unit tests",
+      "jest",
+      "vitest",
+      "quality"
+    ],
+    "answer": {
+      "default": "He tests the edges. At OZi, the return-pickup capacity engine (time-zone aware, with CX overrides) was verified with 180+ tests. Ekayu has 150 test files, including a security suite that runs against a real Postgres in CI, and the build fails if those tests were silently skipped."
+    },
+    "topic": "philosophy",
+    "followUps": [
+      "What did he do at OZi?",
+      "How is Ekayu's database secured?"
+    ]
+  },
+  {
+    "id": "observability",
+    "patterns": [
+      "observability",
+      "monitoring",
+      "logging",
+      "logs",
+      "elk",
+      "kibana",
+      "grafana",
+      "prometheus",
+      "slo",
+      "slos",
+      "error budget",
+      "alerts",
+      "sentry"
+    ],
+    "answer": {
+      "default": "A recurring theme. At OZi he built an observability platform: error grouping, latency percentiles, SLOs, error budgets, Slack alerts and a single order timeline across 26 data sources. At Bajaj Finserv Health he centralised logs on ELK with Kibana dashboards, cutting incident resolution time by 40%. And his EKS pipeline ships Prometheus metrics, a Grafana dashboard and four symptom-based alerts."
+    },
+    "topic": "ozi",
+    "followUps": [
+      "What did he do at OZi?",
+      "Show his DevOps skills"
+    ]
+  },
+  {
+    "id": "ozi",
+    "patterns": [
+      "ozi",
+      "quick commerce",
+      "quick-commerce",
+      "order service",
+      "latest internship",
+      "recent internship",
+      "most recent"
+    ],
+    "answer": {
+      "default": "At OZi (quick commerce) he was an SDE intern from May to September 2026, working on the Node.js/TypeScript order service. He built production APIs for ordering, tracking, returns and admin, and SQS FIFO workflows with a claim-based redrive that prevented duplicate wallet deductions. He also built an observability platform across 26 data sources and a return-pickup capacity engine verified with 180+ tests."
+    },
+    "topic": "ozi",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#timeline",
+        "label": "See the timeline"
+      }
+    ],
+    "followUps": [
+      "How did he prevent duplicate wallet deductions?",
+      "What did he do at Bajaj Finserv Health?"
+    ]
+  },
+  {
+    "id": "bajaj",
+    "patterns": [
+      "bajaj",
+      "finserv",
+      "healthcare",
+      "provider portal",
+      "upp",
+      "first internship"
+    ],
+    "answer": {
+      "default": "At Bajaj Finserv Health he was a backend intern from July to October 2025, on the Universal Provider Portal, which connects 50+ partner hospitals with insurers. He worked on Java/Spring Boot microservices running on Kubernetes (AWS EKS) and helped raise throughput past 300 requests a second, 3 to 4 times the legacy version. He also centralised logging on ELK (40% faster incident resolution) and added Redis over PostgreSQL (30 to 35% faster critical APIs). The internship certificate says he 'added immense value to the project'."
+    },
+    "topic": "bajaj",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#timeline",
+        "label": "See the timeline"
+      }
+    ],
+    "followUps": [
+      "How does he use Redis?",
+      "What did he do at OZi?"
+    ]
+  },
+  {
+    "id": "experience",
+    "patterns": [
+      "experience",
+      "internships",
+      "internship",
+      "work history",
+      "career",
+      "jobs",
+      "worked at",
+      "companies"
+    ],
+    "answer": {
+      "default": "Two production internships. Bajaj Finserv Health (July to October 2025): Java/Spring Boot microservices on Kubernetes for a hospital-insurer portal. OZi (May to September 2026): Node.js/TypeScript order service, SQS FIFO workflows and an observability platform for a quick-commerce app. Want the details on either?"
+    },
+    "topic": "experience-choice",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#timeline",
+        "label": "See the timeline"
+      }
+    ],
+    "followUps": [
+      "What did he do at OZi?",
+      "What did he do at Bajaj Finserv Health?"
+    ]
+  },
+  {
+    "id": "education",
+    "patterns": [
+      "education",
+      "college",
+      "university",
+      "degree",
+      "lnmiit",
+      "graduate",
+      "graduated",
+      "cgpa",
+      "gpa",
+      "studied"
+    ],
+    "answer": {
+      "default": "He studied Computer Science and Engineering at The LNM Institute of Information Technology (LNMIIT), Jaipur, from October 2022 to May 2026, graduating with a CGPA of 7.60/10. Along the way he solved 1000+ problems on LeetCode and Codeforces, coordinated the Table Tennis Club and served on the Training & Placement Cell."
+    },
+    "topic": "education",
+    "followUps": [
+      "Tell me about his experience",
+      "Where can I see his coding profiles?"
+    ]
+  },
+  {
+    "id": "dsa",
+    "patterns": [
+      "dsa",
+      "leetcode",
+      "codeforces",
+      "competitive programming",
+      "algorithms",
+      "data structures",
+      "coding profiles",
+      "codolio"
+    ],
+    "answer": {
+      "default": "1000+ problems solved across LeetCode and Codeforces. His profiles are linked below if you want to inspect the receipts."
+    },
+    "topic": "education",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://leetcode.com/u/flicktoss/",
+        "label": "LeetCode"
+      },
+      {
+        "type": "link",
+        "href": "https://codeforces.com/profile/flicktoss",
+        "label": "Codeforces"
+      }
+    ],
+    "followUps": [
+      "What's his strongest programming language?"
+    ]
+  },
+  {
+    "id": "available",
+    "patterns": [
+      "open to",
+      "opportunities",
+      "available",
+      "availability",
+      "hiring",
+      "looking for",
+      "job",
+      "new role",
+      "new roles",
+      "notice period",
+      "join",
+      "relocate",
+      "relocation",
+      "roles is he looking",
+      "what roles"
+    ],
+    "answer": {
+      "default": "Yes. He's open to software engineering roles, backend or DevOps (SDE-1, Backend Engineer, DevOps or Platform Engineer), and can join immediately. He's based in India and open to relocation.",
+      "recruiter": "Yes: open to SDE-1, Backend Engineer and DevOps/Platform roles at product companies. Available to join immediately, based in India, open to relocation. His résumé and email are one click away below."
+    },
+    "topic": "contact",
+    "actions": [
+      {
+        "type": "link",
+        "href": "/Naitik_Jasani_Resume.pdf",
+        "label": "Download résumé"
+      },
+      {
+        "type": "link",
+        "href": "mailto:naitik.jasani.work@gmail.com",
+        "label": "Email Naitik"
+      }
+    ],
+    "followUps": [
+      "Give me the 30-second summary",
+      "Show me his best project"
+    ]
+  },
+  {
+    "id": "why-hire",
+    "patterns": [
+      "why hire",
+      "why should",
+      "what makes him different",
+      "stand out",
+      "unique",
+      "good fit",
+      "good addition"
+    ],
+    "answer": {
+      "default": "Three reasons I'd give, with receipts. He has shipped in production twice, in two stacks (Java/Spring Boot and Node.js/TypeScript) and two domains (healthcare, quick commerce). He thinks about failure: the wallet redrive at OZi and Ekayu's idempotent writes are both about never doing something twice. And his code is public and documented, with case studies, decision records and CI, so you can check all of this yourself."
+    },
+    "topic": "profile",
+    "actions": [
+      {
+        "type": "navigate",
+        "target": "#projects",
+        "label": "See the evidence"
+      }
+    ],
+    "followUps": [
+      "Can I see his résumé?",
+      "Is he open to new roles?"
+    ]
+  },
+  {
+    "id": "access-report",
+    "patterns": [
+      "github access report",
+      "access report",
+      "java project",
+      "spring boot project",
+      "something in java",
+      "java sample"
+    ],
+    "answer": {
+      "default": "GitHub Access Report is a small Spring Boot service that answers 'who can access which repositories' across a GitHub organisation. WebClient pages through GitHub's API and fetches collaborators in parallel, capped at 10 concurrent requests. It detects rate limits, caches results per organisation and is unit-tested at every layer. It's compact, about an evening's work, but it's his public Java sample."
+    },
+    "topic": "access-report",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/github-access-report-service",
+        "label": "View on GitHub"
+      }
+    ],
+    "followUps": [
+      "Has he used Spring WebFlux?",
+      "Show me his best project"
+    ]
+  },
+  {
+    "id": "live-polling",
+    "patterns": [
+      "live polling",
+      "polling",
+      "socket.io",
+      "socketio",
+      "websocket",
+      "websockets",
+      "real time",
+      "real-time",
+      "intervue"
+    ],
+    "answer": {
+      "default": "Live Polling is a real-time classroom app, built as a take-home assignment: teachers create timed polls, students vote from their devices, and results, chat and participants update live over Socket.io. Votes are written atomically in MongoDB, so a student can never vote twice. Stack: React, TypeScript, Node.js, Express, Socket.io and MongoDB."
+    },
+    "topic": "live-polling",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/Live-Polling-System-Intervue",
+        "label": "View on GitHub"
+      }
+    ],
+    "followUps": [
+      "Show me his best project"
+    ]
+  },
+  {
+    "id": "iot",
+    "patterns": [
+      "iot",
+      "ble",
+      "bluetooth",
+      "raspberry pi",
+      "proximity",
+      "advertising",
+      "gemini",
+      "ai project"
+    ],
+    "answer": {
+      "default": "In college (October 2024 to February 2025) he worked on a team IoT project: Raspberry Pi BLE nodes that detect nearby devices and an Express.js backend that serves personalised, AI-generated ads by proximity. It was a team project, and his résumé has the details of his part."
+    },
+    "topic": "iot",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/CTIOT-Smart-Advertising",
+        "label": "View on GitHub"
+      }
+    ],
+    "followUps": [
+      "Show me his best project"
+    ]
+  },
+  {
+    "id": "resume",
+    "patterns": [
+      "resume",
+      "résumé",
+      "cv",
+      "curriculum vitae"
+    ],
+    "answer": {
+      "default": "Here you go: a one-page résumé you can view in the browser or download as a PDF."
+    },
+    "topic": "contact",
+    "actions": [
+      {
+        "type": "link",
+        "href": "/resume",
+        "label": "View résumé"
+      },
+      {
+        "type": "link",
+        "href": "/Naitik_Jasani_Resume.pdf",
+        "label": "Download PDF"
+      }
+    ],
+    "followUps": [
+      "How can I contact him?",
+      "Give me the 30-second summary"
+    ]
+  },
+  {
+    "id": "contact",
+    "patterns": [
+      "contact",
+      "reach him",
+      "email",
+      "get in touch",
+      "talk to him",
+      "connect",
+      "message him",
+      "hire him"
+    ],
+    "answer": {
+      "default": "The fastest way is email: naitik.jasani.work@gmail.com. He's also on LinkedIn, and his code is on GitHub."
+    },
+    "topic": "contact",
+    "actions": [
+      {
+        "type": "link",
+        "href": "mailto:naitik.jasani.work@gmail.com",
+        "label": "Send an email"
+      },
+      {
+        "type": "link",
+        "href": "https://www.linkedin.com/in/naitikjasani",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani",
+        "label": "GitHub"
+      }
+    ],
+    "followUps": [
+      "Can I see his résumé?",
+      "Is he open to new roles?"
+    ]
+  },
+  {
+    "id": "github",
+    "patterns": [
+      "github",
+      "repos",
+      "repositories",
+      "source code",
+      "open the github repos"
+    ],
+    "answer": {
+      "default": "His GitHub is github.com/naitikjasani. The two repos I'd open first are NaitikOS (Ekayu) and eks-delivery-pipeline; both have architecture docs and CI."
+    },
+    "topic": "projects",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani",
+        "label": "GitHub profile"
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/NaitikOS",
+        "label": "Ekayu repo"
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/naitikjasani/eks-delivery-pipeline",
+        "label": "EKS pipeline repo"
+      }
+    ],
+    "followUps": [
+      "Explain Ekayu's write path",
+      "How does the EKS rollback work?"
+    ]
+  },
+  {
+    "id": "linkedin",
+    "patterns": [
+      "linkedin",
+      "open his linkedin"
+    ],
+    "answer": {
+      "default": "Here's his LinkedIn. He's pretty responsive there too."
+    },
+    "topic": "contact",
+    "actions": [
+      {
+        "type": "link",
+        "href": "https://www.linkedin.com/in/naitikjasani",
+        "label": "Open LinkedIn"
+      }
+    ],
+    "followUps": [
+      "Can I see his résumé?"
+    ]
+  },
+  {
+    "id": "location",
+    "patterns": [
+      "where is he",
+      "where does he live",
+      "location",
+      "based",
+      "city",
+      "remote"
+    ],
+    "answer": {
+      "default": "He's based in India and open to relocation."
+    },
+    "topic": "contact",
+    "followUps": [
+      "Is he open to new roles?"
+    ]
+  },
+  {
+    "id": "leadership",
+    "patterns": [
+      "led a team",
+      "lead a team",
+      "team lead",
+      "leadership",
+      "managed",
+      "manage people",
+      "mentored",
+      "mentor",
+      "led engineers"
+    ],
+    "answer": {
+      "default": "I don't have verified evidence of him leading an engineering team, so I won't claim it. What I do know: at LNMIIT he coordinated the Table Tennis Club and was an executive member of the Training & Placement Cell, and at OZi he designed features end to end, like the return-pickup capacity engine. For more, ask Naitik directly."
+    },
+    "topic": "education",
+    "actions": [
+      {
+        "type": "link",
+        "href": "mailto:naitik.jasani.work@gmail.com",
+        "label": "Ask Naitik"
+      }
+    ],
+    "followUps": [
+      "What did he do at OZi?",
+      "Tell me about his experience"
+    ]
+  },
+  {
+    "id": "pip-ai",
+    "patterns": [
+      "are you ai",
+      "are you an ai",
+      "is this ai",
+      "are you real",
+      "chatgpt",
+      "are you a bot",
+      "how do you work",
+      "how were you built"
+    ],
+    "answer": {
+      "default": "I'm Naitik's AI assistant, not Naitik himself. My answers come from a curated, verified knowledge base about his work. When my AI model is connected, it writes the answers but has to stick to those notes; otherwise I answer from the notes directly. If something isn't in them, I'll say so instead of guessing."
+    },
+    "topic": "pip",
+    "followUps": [
+      "Who built you, Pip?",
+      "Surprise me"
+    ]
+  }
+]

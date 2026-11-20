@@ -29,7 +29,7 @@ export default function NotFound() {
         <div className="mt-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground shadow-glow transition-[filter] hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:bg-cream"
           >
             <ArrowLeft className="size-4" />
             Back to home

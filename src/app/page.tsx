@@ -1,32 +1,32 @@
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { MobileCta } from "@/components/layout/mobile-cta";
 import { SkillMatchProvider } from "@/components/skills/skill-match-context";
-import { PageBackdrop } from "@/components/backgrounds/page-backdrop";
-import { Hero } from "@/components/sections/hero";
-import { Experience } from "@/components/sections/experience";
-import { Projects } from "@/components/sections/projects";
-import { Skills } from "@/components/sections/skills";
-import { Education } from "@/components/sections/education";
-import { Contact } from "@/components/sections/contact";
+import { SiteNav } from "@/components/site/site-nav";
+import { Hero } from "@/components/site/hero";
+import { Stack } from "@/components/site/stack";
+import { Work } from "@/components/site/work";
+import { Timeline } from "@/components/site/timeline";
+import { Principles } from "@/components/site/principles";
+import { Marquee } from "@/components/site/marquee";
+import { Contact } from "@/components/site/contact";
+import { Wingmate } from "@/components/wingmate/wingmate";
 
 export default function HomePage() {
   return (
     <SkillMatchProvider>
-      <PageBackdrop />
-      <Navbar />
+      <SiteNav />
       <main id="main">
         <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
+        <Stack />
+        <Work />
+        <Timeline />
+        <Principles />
+        <Marquee />
         <Contact />
       </main>
-      <Footer />
-      {/* Room for the mobile action bar so it never covers the footer. */}
-      <div className="h-20 lg:hidden" aria-hidden />
+      {/* Room for the phone action bar so it never covers the footer. */}
+      <div className="h-20 bg-navy lg:hidden" aria-hidden />
       <MobileCta />
+      <Wingmate />
     </SkillMatchProvider>
   );
 }

@@ -96,7 +96,7 @@ const components = {
   },
   pre: (props: HTMLAttributes<HTMLPreElement>) => (
     <pre
-      className="my-6 overflow-x-auto rounded-xl border border-border bg-[#0b0d12] p-4 font-mono text-[0.85rem] leading-relaxed"
+      className="my-6 overflow-x-auto rounded-xl border border-border bg-cream/[0.05] p-4 font-mono text-[0.85rem] leading-relaxed"
       {...props}
     />
   ),

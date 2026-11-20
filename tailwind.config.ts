@@ -10,50 +10,52 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
-      screens: {
-        "2xl": "1120px",
-      },
+      // Full-bleed site: the container is the viewport minus one shared gutter.
+      padding: "var(--gutter)",
     },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        border: "rgb(var(--border) / <alpha-value>)",
+        input: "rgb(var(--input) / <alpha-value>)",
+        ring: "rgb(var(--ring) / <alpha-value>)",
+        background: "rgb(var(--background) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "rgb(var(--primary) / <alpha-value>)",
+          foreground: "rgb(var(--primary-foreground) / <alpha-value>)",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "rgb(var(--secondary) / <alpha-value>)",
+          foreground: "rgb(var(--secondary-foreground) / <alpha-value>)",
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: "rgb(var(--destructive) / <alpha-value>)",
+          foreground: "rgb(var(--destructive-foreground) / <alpha-value>)",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "rgb(var(--muted) / <alpha-value>)",
+          foreground: "rgb(var(--muted-foreground) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-          soft: "hsl(var(--accent-soft))",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          foreground: "rgb(var(--accent-foreground) / <alpha-value>)",
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: "rgb(var(--popover) / <alpha-value>)",
+          foreground: "rgb(var(--popover-foreground) / <alpha-value>)",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "rgb(var(--card) / <alpha-value>)",
+          foreground: "rgb(var(--card-foreground) / <alpha-value>)",
         },
-        elevated: "hsl(var(--elevated))",
-        success: "hsl(var(--success))",
-        warning: "hsl(var(--warning))",
+        elevated: "rgb(var(--elevated) / <alpha-value>)",
+        // The only three colours on the site.
+        navy: "rgb(var(--navy) / <alpha-value>)",
+        cream: "rgb(var(--cream) / <alpha-value>)",
+        coral: "rgb(var(--coral) / <alpha-value>)",
+        // Theme-relative: whatever the current .theme-navy / .theme-cream slab sets.
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -61,10 +63,9 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
-        // "display" is the confident-headline hook — same family as body, tuned via size/weight/tracking.
-        display: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       fontSize: {
         "2xs": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em" }],
@@ -76,8 +77,7 @@ const config: Config = {
         content: "1200px",
       },
       boxShadow: {
-        glow: "0 0 0 1px hsl(var(--accent) / 0.25), 0 8px 40px -12px hsl(var(--accent) / 0.35)",
-        card: "0 1px 0 0 hsl(0 0% 100% / 0.04) inset, 0 20px 60px -30px hsl(0 0% 0% / 0.8)",
+        card: "0 30px 60px -30px rgb(var(--navy) / 0.6)",
       },
       keyframes: {
         "accordion-down": {

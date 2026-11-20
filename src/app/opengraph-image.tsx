@@ -18,27 +18,18 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#08090b",
+          background: "#10253E",
           padding: 72,
           position: "relative",
           fontFamily: "sans-serif",
           backgroundImage:
-            "linear-gradient(to right, rgba(120,132,156,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,132,156,0.08) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(245,238,221,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,238,221,0.06) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
         }}
       >
-        {/* accent glow */}
+        {/* coral bar along the bottom edge */}
         <div
-          style={{
-            position: "absolute",
-            top: -160,
-            left: 320,
-            width: 720,
-            height: 480,
-            background:
-              "radial-gradient(circle at center, rgba(94,149,255,0.28), transparent 60%)",
-            display: "flex",
-          }}
+          style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 14, background: "#FF6B61", display: "flex" }}
         />
 
         {/* header row */}
@@ -48,14 +39,14 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              border: "1px solid #23262d",
-              background: "#0e1014",
+              border: "1px solid rgba(245,238,221,0.22)",
+              background: "#10253E",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 30,
               fontWeight: 700,
-              color: "#ededef",
+              color: "#F5EEDD",
             }}
           >
             NJ
@@ -66,7 +57,7 @@ export default function OpengraphImage() {
                 width: 10,
                 height: 10,
                 borderRadius: 999,
-                background: "#2ecc8f",
+                background: "#FF6B61",
                 display: "flex",
               }}
             />
@@ -74,7 +65,7 @@ export default function OpengraphImage() {
               style={{
                 display: "flex",
                 fontSize: 22,
-                color: "#9aa3b2",
+                color: "rgba(245,238,221,0.72)",
                 letterSpacing: 2,
                 textTransform: "uppercase",
               }}
@@ -90,7 +81,7 @@ export default function OpengraphImage() {
             style={{
               fontSize: 82,
               fontWeight: 700,
-              color: "#f3f4f6",
+              color: "#F5EEDD",
               letterSpacing: -3,
               lineHeight: 1.05,
               display: "flex",
@@ -101,13 +92,13 @@ export default function OpengraphImage() {
           <div
             style={{
               fontSize: 34,
-              color: "#9aa3b2",
+              color: "rgba(245,238,221,0.72)",
               maxWidth: 900,
               lineHeight: 1.3,
               display: "flex",
             }}
           >
-            Software engineer at OZi. I build software end to end — full-stack, backend, frontend and DevOps.
+            Software engineer, backend and DevOps. Previously SDE intern at OZi and Bajaj Finserv Health.
           </div>
         </div>
 
@@ -118,9 +109,9 @@ export default function OpengraphImage() {
               key={tech}
               style={{
                 fontSize: 22,
-                color: "#9aa3b2",
-                border: "1px solid #23262d",
-                background: "#0e1014",
+                color: "rgba(245,238,221,0.72)",
+                border: "1px solid rgba(245,238,221,0.22)",
+                background: "#10253E",
                 borderRadius: 10,
                 padding: "8px 16px",
                 display: "flex",

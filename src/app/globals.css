@@ -2,48 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens.
+ *
+ * The site uses exactly three colours: navy, cream and coral. Everything else —
+ * borders, muted text, depth — is one of those three at reduced opacity, or (for
+ * the legacy shadcn-style tokens below) a pre-mixed blend of cream over navy.
+ * Values are RGB triplets so Tailwind can apply `/<alpha>` to any of them.
+ */
 @layer base {
   :root {
-    /* Near-black canvas with a faint cool cast */
-    --background: 222 24% 4%;
-    --foreground: 210 20% 92%;
+    --navy: 16 37 62; /* #10253E */
+    --cream: 245 238 221; /* #F5EEDD */
+    --coral: 255 107 97; /* #FF6B61 */
 
-    --card: 222 20% 6%;
-    --card-foreground: 210 20% 92%;
+    /* Section theme: what the current slab is painted with, and what's written on it. */
+    --surface: var(--navy);
+    --ink: var(--cream);
 
-    --popover: 222 24% 5%;
-    --popover-foreground: 210 20% 92%;
-
-    --elevated: 222 18% 9%;
-
-    /* One premium blue */
-    --accent: 214 100% 62%;
-    --accent-foreground: 210 40% 98%;
-    --accent-soft: 214 90% 70%;
-    /* Gradient partners for the accent — used sparingly for depth */
-    --accent-2: 262 83% 68%;
-    --accent-3: 188 90% 55%;
-
-    --primary: 210 20% 96%;
-    --primary-foreground: 222 47% 6%;
-
-    --secondary: 222 16% 12%;
-    --secondary-foreground: 210 20% 92%;
-
-    --muted: 222 14% 11%;
-    --muted-foreground: 218 12% 68%;
-
-    --destructive: 0 72% 58%;
-    --destructive-foreground: 210 40% 98%;
-
-    --success: 152 62% 46%;
-    --warning: 38 92% 58%;
-
-    --border: 220 14% 14%;
-    --input: 220 14% 16%;
-    --ring: 214 100% 62%;
+    /* Legacy tokens (writing pages, résumé toolbar, dialogs) mapped onto the palette. */
+    --background: var(--navy);
+    --foreground: var(--cream);
+    --card: 30 49 72; /* cream 6% over navy */
+    --card-foreground: var(--cream);
+    --popover: 25 45 68; /* cream 4% over navy */
+    --popover-foreground: var(--cream);
+    --elevated: 39 57 78; /* cream 10% over navy */
+    --primary: var(--cream);
+    --primary-foreground: var(--navy);
+    --secondary: 43 61 81; /* cream 12% over navy */
+    --secondary-foreground: var(--cream);
+    --muted: 39 57 78;
+    --muted-foreground: 181 182 177; /* cream 72% over navy */
+    --accent: var(--coral);
+    --accent-foreground: var(--navy);
+    --destructive: var(--coral);
+    --destructive-foreground: var(--navy);
+    --border: 53 69 87; /* cream 16% over navy */
+    --input: 62 77 94; /* cream 20% over navy */
+    --ring: var(--coral);
 
     --radius: 0.75rem;
+
+    /* Layout: one edge gutter for the whole site, scaling with the viewport. */
+    --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  }
+
+  .theme-navy {
+    --surface: var(--navy);
+    --ink: var(--cream);
+    background-color: rgb(var(--navy));
+    color: rgb(var(--cream));
+  }
+
+  .theme-cream {
+    --surface: var(--cream);
+    --ink: var(--navy);
+    background-color: rgb(var(--cream));
+    color: rgb(var(--navy));
   }
 }
 
@@ -52,135 +68,76 @@
     @apply border-border;
   }
 
-  /* Editorial serif: let optical sizing and ligatures do the work */
-  .font-display {
-    font-optical-sizing: auto;
-    font-feature-settings: "liga" 1, "calt" 1;
-  }
-
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "cv01", "cv03", "cv04";
+    @apply bg-background font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Consistent, subtle focus ring for keyboard users */
   :focus-visible {
-    @apply outline-none ring-2 ring-ring/70 ring-offset-2 ring-offset-background;
+    outline: 2px solid rgb(var(--coral));
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: hsl(var(--accent) / 0.28);
-    color: hsl(var(--foreground));
-  }
-
-  /* Scrollbar — quiet and engineered */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 999px;
-    border: 3px solid hsl(var(--background));
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(220 14% 22%);
+    background-color: rgb(var(--coral));
+    color: rgb(var(--navy));
   }
 
   html {
-    scrollbar-color: hsl(var(--border)) transparent;
+    scrollbar-color: rgb(var(--cream) / 0.25) rgb(var(--navy));
     scrollbar-width: thin;
   }
 }
 
+/* Lenis smooth scroll — the library's recommended baseline. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 @layer components {
-  /* Section eyebrow / kicker */
-  .kicker {
-    @apply inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.22em] text-muted-foreground;
+  /*
+   * Display type: Archivo pulled to its narrowest width and heaviest weight.
+   * One family, two voices — this condensed cut for headlines, the normal width
+   * for everything you actually read.
+   */
+  .display {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 850;
+    font-variation-settings: "wdth" 62;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
   }
 
-  /* Hairline separators that feel like schematic lines */
-  .hairline {
-    @apply border-border/70;
+  .display-wide {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 750;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.02em;
   }
 
-  /* Faint blueprint grid used behind sections */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
-    background-size: 56px 56px;
+  /* Full-bleed padding helper: edge-to-edge sections, content held by one gutter. */
+  .bleed {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
   }
 
-  .bg-dots {
-    background-image: radial-gradient(
-      hsl(var(--border) / 0.9) 1px,
-      transparent 1px
-    );
-    background-size: 24px 24px;
-  }
-
-  /* Blue → violet → cyan, for a few key words and numbers */
-  .text-gradient {
-    background-image: linear-gradient(
-      100deg,
-      hsl(var(--accent)) 0%,
-      hsl(var(--accent-2)) 55%,
-      hsl(var(--accent-3)) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .bg-gradient-accent {
-    background-image: linear-gradient(120deg, hsl(var(--accent)), hsl(var(--accent-2)));
-  }
-
-  /* Glassy card with a lit top edge */
-  .glass {
-    @apply rounded-2xl border border-white/[0.07] bg-card/50 backdrop-blur-md;
-    box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.04),
-      0 20px 50px -24px rgb(0 0 0 / 0.6);
-  }
-
-  /* Gradient hairline border (wrap content in .glow-border > .glow-border-inner) */
-  .glow-border {
-    @apply rounded-2xl p-px;
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--accent) / 0.55),
-      hsl(var(--accent-2) / 0.35) 40%,
-      hsl(var(--border)) 70%
-    );
-    box-shadow: 0 30px 80px -40px hsl(var(--accent) / 0.45);
-  }
-  .glow-border-inner {
-    @apply rounded-[calc(1rem-1px)] bg-card;
-  }
-
-  /* Text that reads like a metric */
   .metric {
     @apply tabular-nums tracking-tight;
-  }
-
-  /* Card surface with a fine top-lit edge */
-  .surface {
-    @apply rounded-xl border border-border/80 bg-card/60 backdrop-blur-sm;
-  }
-
-  .surface-hover {
-    @apply transition-colors duration-300 hover:border-border;
   }
 }
 
@@ -188,34 +145,9 @@
   .text-balance {
     text-wrap: balance;
   }
-
   .text-pretty {
     text-wrap: pretty;
   }
-
-  .gradient-text {
-    @apply bg-gradient-to-br from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent;
-  }
-
-  /* Radial fade mask used to feather edges of backgrounds */
-  .mask-radial-faded {
-    -webkit-mask-image: radial-gradient(
-      ellipse 70% 60% at 50% 40%,
-      #000 45%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 70% 60% at 50% 40%,
-      #000 45%,
-      transparent 100%
-    );
-  }
-
-  .mask-b-faded {
-    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-  }
-
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -223,50 +155,181 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
 
-  /* Slow-drifting ambient glow — alive, but almost subliminal */
-  .animate-glow-drift {
-    animation: glow-drift 18s ease-in-out infinite;
+/* ------------------------------------------------------------------ */
+/* Pip, the portfolio assistant                                        */
+/* ------------------------------------------------------------------ */
+
+.pip .pip-body,
+.pip .pip-eyes,
+.pip .pip-orb,
+.pip .pip-mouth-talk,
+.pip .pip-dots circle,
+.pip .pip-sparkles path,
+.pip .pip-arrow,
+.pip .pip-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pip .pip-eyes {
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pip-float .pip-body {
+  animation: pip-float 3.8s ease-in-out infinite;
+}
+.pip-float .pip-shadow {
+  animation: pip-shadow 3.8s ease-in-out infinite;
+}
+.pip .pip-orb {
+  animation: pip-orb 2.6s ease-in-out infinite;
+}
+.pip--thinking .pip-orb {
+  animation-duration: 0.9s;
+}
+.pip .pip-mouth-talk {
+  animation: pip-talk 0.26s ease-in-out infinite alternate;
+}
+.pip .pip-dots circle {
+  animation: pip-dot 0.9s ease-in-out infinite;
+}
+.pip .pip-dots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.pip .pip-dots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.pip .pip-sparkles path {
+  animation: pip-sparkle 0.9s ease-in-out infinite alternate;
+}
+.pip--excited .pip-body {
+  animation: pip-hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2;
+}
+.pip--pointing .pip-body {
+  transform: rotate(-9deg) translateX(-1px);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pip .pip-arrow {
+  animation: pip-nudge 0.7s ease-in-out infinite alternate;
+}
+.pip--dizzy .pip-body {
+  animation: pip-wobble 0.45s ease-in-out 4;
+}
+
+@keyframes pip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes pip-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.2; }
+  50% { transform: scaleX(0.82); opacity: 0.12; }
+}
+@keyframes pip-orb {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+@keyframes pip-talk {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1.1); }
+}
+@keyframes pip-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+@keyframes pip-sparkle {
+  from { transform: scale(0.6) rotate(0deg); opacity: 0.6; }
+  to { transform: scale(1.15) rotate(25deg); opacity: 1; }
+}
+@keyframes pip-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-7px) scale(1.03, 0.97); }
+}
+@keyframes pip-nudge {
+  from { transform: translateX(0); }
+  to { transform: translateX(-3px); }
+}
+@keyframes pip-wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+
+@layer components {
+  .wm-launcher {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-
-  /* Fine film grain to break the flat, synthetic look */
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 160px 160px;
+  .wm-launcher:hover {
+    transform: scale(1.07) translateY(-2px);
+  }
+  .wm-launcher:active {
+    transform: scale(0.96);
+  }
+  .wm-speech {
+    animation: wm-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: bottom right;
+  }
+  .wingmate-panel:not([hidden]) {
+    animation: wm-rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: bottom right;
+  }
+  .wm-bubble-pip {
+    @apply max-w-[92%] rounded-2xl rounded-tl-md bg-cream/[0.08] px-3.5 py-2.5 text-sm leading-relaxed text-cream;
+  }
+  .wm-bubble-visitor {
+    @apply ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-coral px-3.5 py-2.5 text-sm leading-relaxed text-navy;
+  }
+  .wm-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cream/25 px-3 py-1.5 text-xs font-medium text-cream/90 transition-colors hover:border-coral hover:text-cream disabled:opacity-50;
+  }
+  .wm-action {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-coral;
+  }
+  .wm-icon-btn {
+    @apply grid size-8 place-items-center rounded-full text-cream/75 transition-colors hover:bg-cream/10 hover:text-cream;
+  }
+  .wm-typing {
+    @apply block size-1.5 rounded-full bg-cream/70;
+    animation: pip-dot 0.9s ease-in-out infinite;
   }
 }
 
-/* sugar-high syntax highlighting tokens (dark) */
+@keyframes wm-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wm-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pip *,
+  .pip-float *,
+  .wm-speech,
+  .wingmate-panel,
+  .wm-typing {
+    animation: none !important;
+  }
+}
+
+/* sugar-high syntax tokens for blog code blocks, kept inside the palette. */
 :root {
-  --sh-class: #ffa657;
-  --sh-identifier: #c9d1d9;
-  --sh-sign: #8b949e;
-  --sh-property: #79c0ff;
-  --sh-entity: #d2a8ff;
-  --sh-jsxliterals: #79c0ff;
-  --sh-string: #a5d6ff;
-  --sh-keyword: #ff7b72;
-  --sh-comment: #8b949e;
+  --sh-class: rgb(var(--coral));
+  --sh-identifier: rgb(var(--cream));
+  --sh-sign: rgb(var(--cream) / 0.6);
+  --sh-property: rgb(var(--cream) / 0.85);
+  --sh-entity: rgb(var(--coral));
+  --sh-jsxliterals: rgb(var(--cream) / 0.85);
+  --sh-string: rgb(var(--cream) / 0.75);
+  --sh-keyword: rgb(var(--coral));
+  --sh-comment: rgb(var(--cream) / 0.45);
 }
 
 pre code.sugar-high {
-  color: #c9d1d9;
+  color: rgb(var(--cream));
 }
 
-@keyframes glow-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translate3d(5%, 4%, 0) scale(1.12);
-    opacity: 0.55;
-  }
-}
-
-/* Respect reduced-motion at the platform level as a safety net */
+/* Respect reduced motion at the platform level as a safety net. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

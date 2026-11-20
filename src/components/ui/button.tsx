@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.98]",
         accent:
-          "bg-accent text-accent-foreground shadow-glow hover:brightness-110 active:scale-[0.98]",
+          "bg-coral text-navy hover:bg-cream active:scale-[0.98]",
         outline:
           "border border-border bg-transparent text-foreground hover:border-foreground/30 hover:bg-secondary/60 active:scale-[0.98]",
         secondary:
