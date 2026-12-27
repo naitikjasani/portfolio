@@ -72,6 +72,13 @@ type ChatCompletion = {
   choices?: { finish_reason?: string | null; message?: { content?: string | null } }[];
 };
 
+type CompatibleOptions = {
+  /** Reply cap, reasoning tokens included. Short answers need little; the default leaves headroom. */
+  maxTokens?: number;
+  /** Send only the latest visitor turn, for providers whose free tier caps tokens per minute. */
+  latestTurnOnly?: boolean;
+};
+
 /** Any OpenAI-style chat completions endpoint (Gemini and Groq both offer one). */
 class OpenAICompatibleProvider implements AssistantProvider {
   constructor(
@@ -79,18 +86,19 @@ class OpenAICompatibleProvider implements AssistantProvider {
     private readonly endpoint: string,
     private readonly apiKey: string,
     private readonly model: string,
+    private readonly options: CompatibleOptions = {},
   ) {}
 
   async reply(turns: ProviderTurn[]): Promise<ProviderResult> {
+    const sent = this.options.latestTurnOnly ? turns.slice(-1) : turns;
     try {
       const res = await fetch(this.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.apiKey}` },
         body: JSON.stringify({
           model: this.model,
-          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...turns],
-          // Short answers; the headroom covers the model's reasoning tokens.
-          max_tokens: 2048,
+          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...sent],
+          max_tokens: this.options.maxTokens ?? 2048,
           reasoning_effort: "low",
         }),
         signal: AbortSignal.timeout(20_000),
@@ -153,22 +161,33 @@ export function getProvider(): AssistantProvider | null {
     chain.push(new AnthropicProvider());
   }
   if (env.GEMINI_API_KEY) {
-    chain.push(
-      new OpenAICompatibleProvider(
-        "gemini",
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        env.GEMINI_API_KEY,
-        env.GEMINI_MODEL || "gemini-3.8-flash",
-      ),
-    );
+    // Each Gemini model has its own free quota and capacity, so one being busy
+    // (429 or 503 "high demand") hands over to the next. GEMINI_MODEL takes a comma list.
+    const models = (env.GEMINI_MODEL || "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite")
+      .split(",")
+      .map((m) => m.trim())
+      .filter(Boolean);
+    for (const model of models) {
+      chain.push(
+        new OpenAICompatibleProvider(
+          `gemini:${model}`,
+          "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          env.GEMINI_API_KEY,
+          model,
+        ),
+      );
+    }
   }
   if (env.GROQ_API_KEY) {
+    // Groq's free tier allows 8,000 tokens a minute and the system prompt is about 7,500,
+    // so it gets only the latest question and a tight reply cap: a last resort.
     chain.push(
       new OpenAICompatibleProvider(
         "groq",
         "https://api.groq.com/openai/v1/chat/completions",
         env.GROQ_API_KEY,
         env.GROQ_MODEL || "openai/gpt-oss-120b",
+        { maxTokens: 400, latestTurnOnly: true },
       ),
     );
   }
