@@ -22,8 +22,14 @@ export type ProviderResult =
 
 export interface AssistantProvider {
   readonly name: string;
-  reply(turns: ProviderTurn[]): Promise<ProviderResult>;
+  /** `deadline` (epoch ms) is when the whole answer must be back; the browser gives up at 28 s. */
+  reply(turns: ProviderTurn[], deadline?: number): Promise<ProviderResult>;
 }
+
+/** Server-side budget for one answer, safely inside the browser's 28 s timeout. */
+const ANSWER_BUDGET_MS = 24_000;
+/** Longest a single model may take before the next one gets a turn. */
+const ATTEMPT_MS = 12_000;
 
 /** Claude via the official Anthropic SDK. Credentials come from the environment only. */
 class AnthropicProvider implements AssistantProvider {
@@ -89,8 +95,10 @@ class OpenAICompatibleProvider implements AssistantProvider {
     private readonly options: CompatibleOptions = {},
   ) {}
 
-  async reply(turns: ProviderTurn[]): Promise<ProviderResult> {
+  async reply(turns: ProviderTurn[], deadline = Date.now() + ANSWER_BUDGET_MS): Promise<ProviderResult> {
     const sent = this.options.latestTurnOnly ? turns.slice(-1) : turns;
+    const timeout = Math.min(ATTEMPT_MS, deadline - Date.now());
+    if (timeout < 2_000) return { ok: false, reason: "upstream" };
     try {
       const res = await fetch(this.endpoint, {
         method: "POST",
@@ -101,7 +109,7 @@ class OpenAICompatibleProvider implements AssistantProvider {
           max_tokens: this.options.maxTokens ?? 2048,
           reasoning_effort: "low",
         }),
-        signal: AbortSignal.timeout(20_000),
+        signal: AbortSignal.timeout(timeout),
       });
 
       if (res.status === 429) return { ok: false, reason: "rate_limited" };
@@ -131,15 +139,16 @@ class ChainProvider implements AssistantProvider {
     this.name = providers.map((p) => p.name).join(" > ");
   }
 
-  async reply(turns: ProviderTurn[]): Promise<ProviderResult> {
+  async reply(turns: ProviderTurn[], deadline = Date.now() + ANSWER_BUDGET_MS): Promise<ProviderResult> {
     const reasons: Exclude<ProviderResult, { ok: true }>["reason"][] = [];
     for (const provider of this.providers) {
-      const result = await provider.reply(turns);
+      if (deadline - Date.now() < 2_000) break; // out of time: let the UI fall back to notes
+      const result = await provider.reply(turns, deadline);
       if (result.ok) return result;
       reasons.push(result.reason);
     }
     // Report the most useful failure: a quota the visitor can wait out, then a refusal.
-    if (reasons.every((r) => r === "rate_limited")) return { ok: false, reason: "rate_limited" };
+    if (reasons.length > 0 && reasons.every((r) => r === "rate_limited")) return { ok: false, reason: "rate_limited" };
     if (reasons.includes("refused")) return { ok: false, reason: "refused" };
     return { ok: false, reason: "upstream" };
   }
