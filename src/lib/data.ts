@@ -66,7 +66,7 @@ export const snapshot: SnapshotItem[] = [
 
 export const about = {
   summary:
-    "Software Engineer with a backend core: production order, returns and observability services in Node.js/TypeScript at OZi, and Java Spring Boot microservices in healthcare before that. Also ships full-stack products with React/Next.js, PostgreSQL and CI/CD.",
+    "Software engineer (B.Tech CSE, 2026) with production experience from two internships: REST APIs, event-driven workflows and observability in Node.js/TypeScript, and Java Spring Boot microservices for hospital-payer integrations. Owns features end to end, from schema and API to admin UI, tests and monitoring.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -102,7 +102,21 @@ export const experiences: Experience[] = [
     summary:
       "The order service behind a quick-commerce platform — placement, live tracking, returns and admin operations.",
     stack: ["Node.js", "TypeScript", "Express.js", "AWS SQS (FIFO)", "Apache Kafka", "MySQL", "Redis", "Jest"],
+    certificate:
+      "https://drive.google.com/file/d/1Ahrr4Mc-pmUq6L5l8vofYegI2XGgGjlB/view?usp=sharing",
     achievements: [
+      {
+        label: "Order service APIs",
+        detail:
+          "Built multiple production REST APIs for a Node.js/TypeScript order service powering order placement, live tracking, returns and admin operations for a quick-commerce platform.",
+        primary: true,
+      },
+      {
+        label: "Return pickup capacity",
+        detail:
+          "Designed return and exchange pickup capacity management end to end, including the MySQL schema, IST-aware engine, CX overrides and admin UI; verified with 180+ tests.",
+        primary: true,
+      },
       {
         label: "Duplicate-safe money movement",
         detail:
@@ -112,14 +126,7 @@ export const experiences: Experience[] = [
       {
         label: "Observability platform",
         detail:
-          "Built error grouping, latency percentiles, SLOs, error budgets, Slack alerts and a unified order timeline across 26 data sources.",
-        primary: true,
-      },
-      {
-        label: "Return pickup capacity",
-        detail:
-          "Designed return and exchange pickup capacity end to end — MySQL schema, IST-aware engine, CX overrides and admin UI — verified with 180+ tests.",
-        primary: true,
+          "Built an observability platform with error grouping, latency percentiles, SLOs, error budgets, Slack alerts and a unified order timeline across 26 data sources.",
       },
       {
         label: "Failed-return recovery",
@@ -141,27 +148,27 @@ export const experiences: Experience[] = [
       "https://drive.google.com/file/d/1mw6YdjtR87CbEjollTi1pjNv_WN14vHa/view?usp=sharing",
     achievements: [
       {
-        label: "Throughput under load",
-        detail:
-          "Raised backend throughput to 300+ requests/second under concurrent load — a 3–4× improvement over the legacy implementation.",
-        primary: true,
-      },
-      {
         label: "Provider portal at 99.9% uptime",
         detail:
-          "Spring Boot microservices for the Universal Provider Portal (UPP), serving 50+ partner hospitals and 100K+ daily transactions at 99.9% uptime.",
+          "Engineered Spring Boot microservices for the Universal Provider Portal (UPP), supporting hospital-payer integrations across 50+ partner hospitals and 100K+ daily transactions at 99.9% uptime.",
         primary: true,
       },
       {
-        label: "ELK observability",
+        label: "Throughput under load",
         detail:
-          "Centralized structured logs and real-time Kibana dashboards on the ELK Stack, cutting mean time to resolution for production incidents by 40%.",
+          "Improved backend throughput to 300+ requests/second under concurrent load, a 3–4× improvement over the legacy implementation.",
         primary: true,
       },
       {
         label: "API latency",
         detail:
-          "Paired PostgreSQL with a Redis caching layer for hot data to cut critical API response times by 30–35%.",
+          "Optimized critical API response times by 30–35% by pairing PostgreSQL with a Redis caching layer for hot data.",
+        primary: true,
+      },
+      {
+        label: "ELK observability",
+        detail:
+          "Centralized logging and monitoring on the ELK Stack with structured logs and real-time Kibana dashboards, reducing MTTR for production incidents by 40%.",
       },
       {
         label: "Manual deployment effort",
@@ -197,8 +204,12 @@ export type Project = {
   repo?: string;
   /** Longer design write-up, linked beside the source. */
   docs?: string;
-  /** Printed on /resume (and so in the PDF). */
-  resume?: boolean;
+  /** The live product, linked as "Website" on the résumé. */
+  website?: string;
+  /** Printed on /resume (and so in the PDF), in this order: 1 first. */
+  resume?: number;
+  /** The résumé's own bullets for this project, worded as on the PDF. Falls back to highlights. */
+  resumeBullets?: string[];
   /**
    * Present only on projects that earned a place in Selected Work. Every claim
    * here was checked against the repository's source, not its README.
@@ -264,7 +275,13 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/naitikjasani/NaitikOS",
     docs: "https://github.com/naitikjasani/NaitikOS/blob/main/docs/BLUEPRINT.md",
-    resume: true,
+    website: "https://ekayu.vercel.app/",
+    resume: 2,
+    resumeBullets: [
+      "Built a private health and life-record app as a 7-package TypeScript monorepo with Next.js, PostgreSQL and Supabase, spanning 115 pages and 103 tables with strict CI checks.",
+      "Built offline sync from scratch with a device-side queue, logical clocks to order cross-device edits, and idempotency keys so retries never log the same dose or workout twice.",
+      "Made the database closed by default with row-level security forced and zero policies, so the public API key reaches nothing; verified by a dedicated test suite.",
+    ],
     caseStudy: {
       tone: "navy",
       statement:
@@ -365,6 +382,11 @@ export const projects: Project[] = [
       "Zero-downtime rolling updates: 221 of 221 requests returned 200 during a full rollout",
       "A release that crashes on startup is rolled back automatically within 120 seconds",
       "Least-privilege CI identity scoped to one image repository and one Kubernetes namespace",
+    ],
+    resume: 1,
+    resumeBullets: [
+      "Built a commit-to-cluster pipeline for AWS EKS with Terraform, Jenkins, Docker and Kubernetes, using rolling updates designed for zero downtime and automatic rollback when new pods are not ready within 120 seconds.",
+      "Added Prometheus metrics, a Grafana dashboard and four symptom-based alerts routed to Slack.",
     ],
     stats: [
       { value: "221/221", label: "requests served during a rollout" },
@@ -492,7 +514,6 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Socket.io", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     repo: "https://github.com/naitikjasani/Live-Polling-System-Intervue",
-    resume: true,
   },
   {
     slug: "github-access-report",
@@ -527,7 +548,6 @@ export const projects: Project[] = [
     ],
     stack: ["Node.js", "Express.js", "Python", "Raspberry Pi", "BLE", "Gemini API", "MongoDB"],
     repo: "https://github.com/naitikjasani/CTIOT-Smart-Advertising",
-    resume: true,
   },
 ];
 
@@ -713,6 +733,28 @@ export const leadership: { role: string; org: string }[] = [
   { role: "Coordinator", org: "Table Tennis Club" },
   { role: "Executive Member", org: "Training & Placement Cell" },
   { role: "Member", org: "Entrepreneurship Club" },
+];
+
+/** Technical skills exactly as printed on the résumé PDF (the site's catalogue is techGroups). */
+export const resumeSkills: { label: string; items: string }[] = [
+  { label: "Languages", items: "Java, TypeScript, JavaScript, Python, SQL" },
+  { label: "Backend & Frameworks", items: "Node.js, Express.js, NestJS, Spring Boot, REST APIs, gRPC, Microservices" },
+  { label: "Frontend", items: "React, Next.js" },
+  { label: "Databases", items: "MySQL, PostgreSQL, MongoDB, Redis, Supabase" },
+  {
+    label: "Messaging & Architecture",
+    items: "AWS SQS (FIFO), Apache Kafka, Event-Driven Architecture, Distributed Systems, Idempotency",
+  },
+  {
+    label: "Cloud & DevOps",
+    items: "AWS (EC2, S3, SQS, EKS), Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, ArgoCD, CI/CD, Git",
+  },
+  { label: "Observability", items: "ELK, Sentry, Prometheus, Grafana" },
+  { label: "Testing", items: "Jest, Puppeteer, unit, integration and end-to-end testing" },
+  {
+    label: "Core CS",
+    items: "Data Structures & Algorithms (1000+ problems on LeetCode & Codeforces), OOP, System Design",
+  },
 ];
 
 /* ------------------------------------------------------------------ */

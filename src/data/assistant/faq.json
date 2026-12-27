@@ -903,7 +903,7 @@
       "ai project"
     ],
     "answer": {
-      "default": "In college (October 2024 to February 2025) he worked on a team IoT project: Raspberry Pi BLE nodes that detect nearby devices and an Express.js backend that serves personalised, AI-generated ads by proximity. It was a team project, and his résumé has the details of his part."
+      "default": "In college (October 2024 to February 2025) he worked on a team IoT project: Raspberry Pi BLE nodes that detect nearby devices and an Express.js backend that serves personalised, AI-generated ads by proximity. It was a team project; the code is on his GitHub."
     },
     "topic": "iot",
     "actions": [

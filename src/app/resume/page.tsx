@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { site } from "@/lib/site";
-import { about, education, experiences, leadership, projects, techGroups } from "@/lib/data";
+import { about, education, experiences, leadership, projects, resumeSkills } from "@/lib/data";
 import { PrintButton } from "@/components/resume/print-button";
 
 export const metadata: Metadata = {
@@ -136,26 +136,32 @@ export default function ResumePage() {
         {/* Projects */}
         <ResumeSection title="Selected Projects">
           <div className="space-y-4 print:space-y-1.5">
-            {projects.filter((p) => p.resume).map((project) => (
+            {projects
+              .filter((p) => p.resume)
+              .sort((a, b) => (a.resume ?? 0) - (b.resume ?? 0))
+              .map((project) => (
               <div key={project.slug}>
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-sm font-semibold text-neutral-900 print:text-[9.5pt]">
                     {project.name}
                     <span className="font-normal text-neutral-500"> · {project.category}</span>
-                    {project.repo ? <ResumeInlineLink href={project.repo} label="GitHub" /> : null}
+                    {project.repo ? (
+                      <ResumeInlineLink href={project.repo} label={project.website ? "Code" : "GitHub"} />
+                    ) : null}
+                    {project.website ? <ResumeInlineLink href={project.website} label="Website" /> : null}
                   </h3>
                   <span className="shrink-0 text-xs font-medium text-neutral-500 print:text-[8pt]">
                     {project.year}
                   </span>
                 </div>
-                {/* Only the case study keeps its description; the rest read fine as bullets. */}
-                {project.stats ? (
+                {/* Projects with résumé bullets read as bullets alone, like the PDF. */}
+                {project.stats && !project.resumeBullets ? (
                   <p className="mt-1 text-sm leading-relaxed text-neutral-700 print:mt-0.5 print:text-[8.8pt] print:leading-snug">
                     {project.description}
                   </p>
                 ) : null}
                 <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm leading-relaxed text-neutral-700 marker:text-neutral-400 print:mt-0.5 print:space-y-0 print:text-[8.8pt] print:leading-snug">
-                  {project.highlights.map((h) => (
+                  {(project.resumeBullets ?? project.highlights).map((h) => (
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
@@ -170,13 +176,11 @@ export default function ResumePage() {
 
         {/* Skills */}
         <ResumeSection title="Technical Skills">
-          <dl className="grid gap-x-8 gap-y-2 sm:grid-cols-2 print:grid-cols-1 print:gap-y-0">
-            {techGroups.map((group) => (
-              <div key={group.id} className="flex gap-2 text-sm print:text-[8.5pt] print:leading-snug">
+          <dl className="grid gap-y-2 print:gap-y-0">
+            {resumeSkills.map((group) => (
+              <div key={group.label} className="flex gap-2 text-sm print:text-[8.5pt] print:leading-snug">
                 <dt className="w-28 shrink-0 font-semibold text-neutral-900 print:w-44">{group.label}</dt>
-                <dd className="text-neutral-700">
-                  {group.items.map((item) => item.name).join(", ")}
-                </dd>
+                <dd className="text-neutral-700">{group.items}</dd>
               </div>
             ))}
           </dl>
