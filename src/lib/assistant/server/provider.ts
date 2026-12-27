@@ -170,9 +170,10 @@ export function getProvider(): AssistantProvider | null {
     chain.push(new AnthropicProvider());
   }
   if (env.GEMINI_API_KEY) {
+    // Flash-Lite first: fastest, the most free quota, and accurate on this grounded prompt.
     // Each Gemini model has its own free quota and capacity, so one being busy
     // (429 or 503 "high demand") hands over to the next. GEMINI_MODEL takes a comma list.
-    const models = (env.GEMINI_MODEL || "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite")
+    const models = (env.GEMINI_MODEL || "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.6-flash")
       .split(",")
       .map((m) => m.trim())
       .filter(Boolean);
